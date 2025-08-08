@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: godmode-bio-interface
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: godmode-bio-interface
+  template:
+    metadata:
+      labels:
+        app: godmode-bio-interface
+    spec:
+      containers:
+      - name: godmode-bio-interface
+        image: Agentcygroup/godmode-bio-interface:latest
+        ports:
+        - containerPort: 8000
